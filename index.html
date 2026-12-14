@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>Otoyol Sürüş Simülatörü</title>
+<link rel="icon" href="data:,">
+
+<link rel="stylesheet" href="./src/ui/styles.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "./public/vendor/three/three.module.min.js"
+  }
+}
+</script>
+</head>
+<body>
+
+  <div id="loading-screen">
+    <div class="loading-box">
+      <div class="loading-title">OTOYOL SÜRÜŞ SİMÜLATÖRÜ</div>
+      <div class="loading-bar-track"><div id="loading-bar-fill"></div></div>
+      <div id="loading-text">Kaynaklar yükleniyor…</div>
+    </div>
+  </div>
+
+  <div id="start-screen" class="hidden">
+    <div class="start-box">
+      <div class="start-title">OTOYOL SÜRÜŞ SİMÜLATÖRÜ</div>
+      <button id="start-btn">SÜRÜŞE BAŞLA</button>
+      <div class="start-hint">
+        Klavye: W/↑ Gaz · S/↓ Fren · A/D veya ←/→ Direksiyon · Q/E Sinyal · H Dörtlü · L Far · K Korna · R Silecek · Space El Freni · Esc Ayarlar
+      </div>
+    </div>
+  </div>
+
+  <div id="game-container"></div>
+
+  <div id="hud" class="hidden">
+    <div id="mission-hud"></div>
+
+    <div id="mirror-left" class="mirror-view"></div>
+    <div id="mirror-right" class="mirror-view"></div>
+    <div id="mirror-center" class="mirror-view"></div>
+
+    <div id="indicator-left" class="turn-indicator">◀</div>
+    <div id="indicator-right" class="turn-indicator">▶</div>
+
+    <div id="dashboard">
+      <canvas id="gauge-speed" width="220" height="220"></canvas>
+      <canvas id="gauge-rpm" width="160" height="160"></canvas>
+      <div id="dash-center">
+        <div id="dash-gear">D</div>
+        <div id="dash-fuel-wrap"><div id="dash-fuel-bar"></div></div>
+        <div id="dash-odometer">0 km</div>
+        <div id="dash-lights">
+          <span id="lamp-highbeam" class="lamp">HIGH</span>
+          <span id="lamp-headlight" class="lamp">HEAD</span>
+          <span id="lamp-seatbelt" class="lamp on">BELT</span>
+          <span id="lamp-engine" class="lamp">ENG</span>
+          <span id="lamp-brake" class="lamp">BRAKE</span>
+        </div>
+      </div>
+    </div>
+
+    <button id="settings-btn" title="Ayarlar">⚙</button>
+  </div>
+
+  <div id="settings-panel" class="hidden">
+    <h2>Ayarlar</h2>
+    <label>Grafik Kalitesi
+      <select id="opt-quality">
+        <option value="low">Düşük</option>
+        <option value="medium" selected>Orta</option>
+        <option value="high">Yüksek</option>
+      </select>
+    </label>
+    <label>Ana Ses Seviyesi <input type="range" id="opt-master-volume" min="0" max="100" value="70"></label>
+    <label>Motor Sesi Seviyesi <input type="range" id="opt-engine-volume" min="0" max="100" value="70"></label>
+    <label>Direksiyon Hassasiyeti <input type="range" id="opt-steer-sensitivity" min="20" max="200" value="100"></label>
+    <label>Direksiyon Merkezleme Hızı <input type="range" id="opt-steer-return" min="20" max="200" value="100"></label>
+    <label>Gaz Hassasiyeti <input type="range" id="opt-throttle-sensitivity" min="20" max="200" value="100"></label>
+    <label>Fren Hassasiyeti <input type="range" id="opt-brake-sensitivity" min="20" max="200" value="100"></label>
+    <label>Kontrol Türü
+      <select id="opt-control-type">
+        <option value="auto" selected>Otomatik (Cihaza göre)</option>
+        <option value="keyboard">Klavye</option>
+        <option value="touch">Dokunmatik</option>
+      </select>
+    </label>
+    <label>Ekran Modu
+      <select id="opt-screen-mode">
+        <option value="windowed" selected>Pencere</option>
+        <option value="fullscreen">Tam Ekran</option>
+      </select>
+    </label>
+    <label>Kamera FOV <input type="range" id="opt-fov" min="60" max="100" value="78"></label>
+    <label>Ayna Görüntü Kalitesi
+      <select id="opt-mirror-quality">
+        <option value="low">Düşük</option>
+        <option value="medium" selected>Orta</option>
+        <option value="high">Yüksek</option>
+      </select>
+    </label>
+    <div class="settings-actions">
+      <button id="settings-close">Kapat</button>
+    </div>
+  </div>
+
+  <div id="mobile-controls" class="hidden">
+    <div id="wheel-zone">
+      <div id="wheel-visual"></div>
+    </div>
+    <div id="pedal-zone">
+      <button id="btn-gas" class="pedal-btn">GAZ</button>
+      <button id="btn-brake" class="pedal-btn">FREN</button>
+    </div>
+    <div id="side-controls">
+      <button id="btn-signal-left" class="mini-btn">◀</button>
+      <button id="btn-hazard" class="mini-btn">✛</button>
+      <button id="btn-signal-right" class="mini-btn">▶</button>
+      <button id="btn-lights" class="mini-btn">💡</button>
+      <button id="btn-horn" class="mini-btn">🔊</button>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
